@@ -39,6 +39,30 @@ npm run dev
 ```
 Client runs on http://localhost:5173
 
+## Deploy on Render (Frontend + Backend Together)
+
+This repository is configured to deploy both the React frontend (`client/`) and Express/Socket.IO backend (`server/`) together as a single Render Web Service (`server/` serves the built `client/dist` bundle).
+
+### Option A: Blueprint (Recommended)
+1. In the Render dashboard, click **New +** -> **Blueprint** and select this GitHub repository.
+2. Render detects `render.yaml` automatically.
+3. Paste your MongoDB Atlas connection string for `MONGO_URI` when prompted and deploy.
+
+### Option B: Manual Web Service
+- **Root Directory:** *(leave blank)*
+- **Build Command:** `npm run build`
+- **Start Command:** `npm start`
+- **Health Check Path:** `/api/health`
+- **Environment Variables:**
+  - `NODE_ENV=production`
+  - `MONGO_URI=<your MongoDB Atlas URI>`
+  - `JWT_SECRET=<random secret>`
+  - `JWT_REFRESH_SECRET=<random secret>`
+  - `JWT_EXPIRE=15m`
+  - `JWT_REFRESH_EXPIRE=7d`
+
+> **Note:** Render's free tier uses an ephemeral filesystem, so files uploaded to `server/uploads/` are cleared on redeploy or spin-down. Use a persistent disk or cloud storage (e.g., Cloudinary/S3) if you need permanent image uploads.
+
 ## Default Admin Account
 
 Create the first admin by calling the API directly (or seed script):

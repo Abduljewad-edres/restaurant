@@ -10,7 +10,10 @@ export function SocketProvider({ children }) {
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
-    const s = io('http://localhost:5000', {
+    const socketUrl = import.meta.env.VITE_SOCKET_URL
+      || (import.meta.env.DEV ? 'http://localhost:5000' : window.location.origin);
+
+    const s = io(socketUrl, {
       withCredentials: true,
       transports: ['websocket', 'polling'],
       reconnection: true,
